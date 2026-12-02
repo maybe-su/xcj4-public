@@ -68,8 +68,11 @@
 | 36/史實港清單_v2.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%8F%B2%E5%AF%A6%E6%B8%AF%E6%B8%85%E5%96%AE_v2.tsv |
 | 36/圖層修正_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%9C%96%E5%B1%A4%E4%BF%AE%E6%AD%A3_v1.1.tsv |
 | 36/宜放牧_史實牧地_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%AE%9C%E6%94%BE%E7%89%A7_%E5%8F%B2%E5%AF%A6%E7%89%A7%E5%9C%B0_v1.tsv |
+| 36/山脊缺口_53關_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%B1%B1%E8%84%8A%E7%BC%BA%E5%8F%A3_53%E9%97%9C_v1.tsv |
 | 36/州治表_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%B7%9E%E6%B2%BB%E8%A1%A8_v1.tsv |
 | 36/座標修正_圖層_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%BA%A7%E6%A8%99%E4%BF%AE%E6%AD%A3_%E5%9C%96%E5%B1%A4_v1.1.tsv |
+| 36/新舊格號對照_臨時_36到六角_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_36%E5%88%B0%E5%85%AD%E8%A7%92_v1.tsv |
+| 36/新舊格號對照_臨時_六角到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_%E5%85%AD%E8%A7%92%E5%88%B036_v1.tsv |
 | 36/日本令制國_真實經緯_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%97%A5%E6%9C%AC%E4%BB%A4%E5%88%B6%E5%9C%8B_%E7%9C%9F%E5%AF%A6%E7%B6%93%E7%B7%AF_v1.1.tsv |
 | 36/日本區快照_1.5_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%97%A5%E6%9C%AC%E5%8D%80%E5%BF%AB%E7%85%A7_1.5_v1.json |
 | 36/日本重切_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%97%A5%E6%9C%AC%E9%87%8D%E5%88%87_v1.tsv |
