@@ -73,8 +73,10 @@
 | 36/州治表_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%B7%9E%E6%B2%BB%E8%A1%A8_v1.tsv |
 | 36/座標修正_圖層_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%BA%A7%E6%A8%99%E4%BF%AE%E6%AD%A3_%E5%9C%96%E5%B1%A4_v1.1.tsv |
 | 36/擬改_T1991_斡難河中下游_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_T1991_%E6%96%A1%E9%9B%A3%E6%B2%B3%E4%B8%AD%E4%B8%8B%E6%B8%B8_v1.tsv |
+| 36/擬改_國籍補齊_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E5%9C%8B%E7%B1%8D%E8%A3%9C%E9%BD%8A_v1.tsv |
 | 36/擬改_必要建築_T2331_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E5%BF%85%E8%A6%81%E5%BB%BA%E7%AF%89_T2331_v1.tsv |
 | 36/擬改_必要建築_T2331_v2.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E5%BF%85%E8%A6%81%E5%BB%BA%E7%AF%89_T2331_v2.tsv |
+| 36/擬改_新城_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E6%96%B0%E5%9F%8E_v1.tsv |
 | 36/擬改_歸附核心格_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E6%AD%B8%E9%99%84%E6%A0%B8%E5%BF%83%E6%A0%BC_v1.tsv |
 | 36/擬改_水域歸屬_v3.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E6%B0%B4%E5%9F%9F%E6%AD%B8%E5%B1%AC_v3.tsv |
 | 36/擬改_蒙古領地重劃_v3.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E8%92%99%E5%8F%A4%E9%A0%98%E5%9C%B0%E9%87%8D%E5%8A%83_v3.tsv |
