@@ -16,6 +16,7 @@
 | 人物_日本擴張版.csv | 日本擴張版名冊 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E6%97%A5%E6%9C%AC%E6%93%B4%E5%BC%B5%E7%89%88.csv |
 | 人物_札答剌.csv | 國家欄＝札答剌 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E6%9C%AD%E7%AD%94%E5%89%8C.csv |
 | 人物_汪古.csv | 國家欄＝汪古 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E6%B1%AA%E5%8F%A4.csv |
+| 人物_草原西域擴張版.csv | 國家欄＝草原西域擴張版 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E8%8D%89%E5%8E%9F%E8%A5%BF%E5%9F%9F%E6%93%B4%E5%BC%B5%E7%89%88.csv |
 | 人物_蔑兒乞.csv | 國家欄＝蔑兒乞 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E8%94%91%E5%85%92%E4%B9%9E.csv |
 | 人物_西夏.csv | 國家欄＝西夏 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E8%A5%BF%E5%A4%8F.csv |
 | 人物_金.csv | 國家欄＝金 | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/people/%E4%BA%BA%E7%89%A9_%E9%87%91.csv |
@@ -71,6 +72,9 @@
 | 36/山脊缺口_53關_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%B1%B1%E8%84%8A%E7%BC%BA%E5%8F%A3_53%E9%97%9C_v1.tsv |
 | 36/州治表_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%B7%9E%E6%B2%BB%E8%A1%A8_v1.tsv |
 | 36/座標修正_圖層_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%BA%A7%E6%A8%99%E4%BF%AE%E6%AD%A3_%E5%9C%96%E5%B1%A4_v1.1.tsv |
+| 36/擬改_T1991_斡難河中下游_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_T1991_%E6%96%A1%E9%9B%A3%E6%B2%B3%E4%B8%AD%E4%B8%8B%E6%B8%B8_v1.tsv |
+| 36/擬改_歸附核心格_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E6%AD%B8%E9%99%84%E6%A0%B8%E5%BF%83%E6%A0%BC_v1.tsv |
+| 36/擬改_高昌立國_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E9%AB%98%E6%98%8C%E7%AB%8B%E5%9C%8B_v1.tsv |
 | 36/新舊格號對照_臨時_36到六角_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_36%E5%88%B0%E5%85%AD%E8%A7%92_v1.tsv |
 | 36/新舊格號對照_臨時_六角到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_%E5%85%AD%E8%A7%92%E5%88%B036_v1.tsv |
 | 36/日本令制國_真實經緯_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%97%A5%E6%9C%AC%E4%BB%A4%E5%88%B6%E5%9C%8B_%E7%9C%9F%E5%AF%A6%E7%B6%93%E7%B7%AF_v1.1.tsv |
@@ -84,6 +88,7 @@
 | 36/河段通航_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%B2%B3%E6%AE%B5%E9%80%9A%E8%88%AA_v1.tsv |
 | 36/河灣刪除_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%B2%B3%E7%81%A3%E5%88%AA%E9%99%A4_v1.tsv |
 | 36/海岸修正_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%B5%B7%E5%B2%B8%E4%BF%AE%E6%AD%A3_v1.tsv |
+| 36/灣格_v1.0舊標_對應現行_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC_v1.0%E8%88%8A%E6%A8%99_%E5%B0%8D%E6%87%89%E7%8F%BE%E8%A1%8C_v1.tsv |
 | 36/灣格人判_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC%E4%BA%BA%E5%88%A4_v1.1.tsv |
 | 36/灣格人判_v2.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC%E4%BA%BA%E5%88%A4_v2.tsv |
 | 36/灣格候選基準_v1.1wip.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC%E5%80%99%E9%81%B8%E5%9F%BA%E6%BA%96_v1.1wip.tsv |
