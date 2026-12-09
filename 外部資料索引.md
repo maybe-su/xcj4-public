@@ -154,13 +154,17 @@
 | h36/README.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/README.md |
 | h36/check_h36_例外.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/check_h36_%E4%BE%8B%E5%A4%96.tsv |
 | h36/world_h36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36.json |
+| h36/z區屬核准_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/z%E5%8D%80%E5%B1%AC%E6%A0%B8%E5%87%86_h36_v1.json |
 | h36/國籍異動_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9C%8B%E7%B1%8D%E7%95%B0%E5%8B%95_W0_h36_v1.tsv |
 | h36/對照_h36到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B0%8D%E7%85%A7_h36%E5%88%B036_v1.tsv |
 | h36/山脊缺口_53關_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B1%B1%E8%84%8A%E7%BC%BA%E5%8F%A3_53%E9%97%9C_h36_v1.tsv |
 | h36/挪格紀錄_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%8C%AA%E6%A0%BC%E7%B4%80%E9%8C%84_v1.tsv |
 | h36/擬改_關港壓寨_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%93%AC%E6%94%B9_%E9%97%9C%E6%B8%AF%E5%A3%93%E5%AF%A8_v1.tsv |
+| h36/新城擺法候選_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%96%B0%E5%9F%8E%E6%93%BA%E6%B3%95%E5%80%99%E9%81%B8_h36_v1.json |
 | h36/水域歸屬_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B0%B4%E5%9F%9F%E6%AD%B8%E5%B1%AC_h36_v1.tsv |
 | h36/河T枝清理紀錄_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3T%E6%9E%9D%E6%B8%85%E7%90%86%E7%B4%80%E9%8C%84_v1.tsv |
+| h36/河段通航_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3%E6%AE%B5%E9%80%9A%E8%88%AA_v1.tsv |
+| h36/河流屬性_h36補_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3%E6%B5%81%E5%B1%AC%E6%80%A7_h36%E8%A3%9C_v1.tsv |
 | h36/開局_W0_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80_W0_h36_v1.json |
 | h36/開局建築_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E5%BB%BA%E7%AF%89_h36_v1.tsv |
 | h36/開局轄區_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E8%BD%84%E5%8D%80_W0_h36_v1.tsv |
