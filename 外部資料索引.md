@@ -156,6 +156,7 @@
 | h36/world_h36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36.json |
 | h36/z區屬核准_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/z%E5%8D%80%E5%B1%AC%E6%A0%B8%E5%87%86_h36_v1.json |
 | h36/國籍異動_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9C%8B%E7%B1%8D%E7%95%B0%E5%8B%95_W0_h36_v1.tsv |
+| h36/城市異動_給美術.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9F%8E%E5%B8%82%E7%95%B0%E5%8B%95_%E7%B5%A6%E7%BE%8E%E8%A1%93.tsv |
 | h36/對照_h36到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B0%8D%E7%85%A7_h36%E5%88%B036_v1.tsv |
 | h36/山脊缺口_53關_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B1%B1%E8%84%8A%E7%BC%BA%E5%8F%A3_53%E9%97%9C_h36_v1.tsv |
 | h36/挪格紀錄_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%8C%AA%E6%A0%BC%E7%B4%80%E9%8C%84_v1.tsv |
