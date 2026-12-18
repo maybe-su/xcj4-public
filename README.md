@@ -170,6 +170,7 @@
 | h36/河T枝清理紀錄_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3T%E6%9E%9D%E6%B8%85%E7%90%86%E7%B4%80%E9%8C%84_v1.tsv |
 | h36/河段通航_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3%E6%AE%B5%E9%80%9A%E8%88%AA_v1.tsv |
 | h36/河流屬性_h36補_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B2%B3%E6%B5%81%E5%B1%AC%E6%80%A7_h36%E8%A3%9C_v1.tsv |
+| h36/海路固定表_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%B5%B7%E8%B7%AF%E5%9B%BA%E5%AE%9A%E8%A1%A8_h36_v1.tsv |
 | h36/開局_W0_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80_W0_h36_v1.json |
 | h36/開局建築_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E5%BB%BA%E7%AF%89_h36_v1.tsv |
 | h36/開局轄區_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E8%BD%84%E5%8D%80_W0_h36_v1.tsv |
