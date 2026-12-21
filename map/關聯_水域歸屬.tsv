@@ -1,0 +1,7 @@
+# 關聯_水域歸屬 v1.0（12-21 豆豆代理 T3427、D5269；D4794 格式；規則層：大地圖 h36〔36 公里六角格〕格表國籍層；六角 60、四角不走 nat36_w，不動）
+# 水域歸屬＝水格 → 城（開局_W0〈水域〉第 2 欄；D4339 使用者 12-08「海要有國屬」）；水格國＝歸屬城現在的國，由城推出（D5090 單一來源）；檔內第 1 欄「國」只核對
+編號	項目	影響誰	被誰影響	程式生效點	規則表條目	D號	數值出處	測試
+WA01	水格國由歸屬城推出	maph36.apply_zone 的水格 cell['nat']、goods_w 有效國籍（zone_src.owner）	開局_W0〈水域〉歸屬城、每城／新城國	sim/world/zone_src.py:_water_from_city	EC-44c	D5269、D5090、D4339	開局 853 水格、檔內國＝城國 853／853	test_t3427_water_nat A4；inv_d5090 G5
+WA02	水格隨城換國	水格 cell['nat']（victory_w、people_ai.rank_quota 等讀 cell['nat'] 的讀者）	寫入口 B 的城表 換國、設城、除城	sim/world/nat36_w.py:水域鏡像（套用 呼叫）	EC-44c	D5269	—	test_t3427_water_nat A2、A3（改壞 wfreeze）；inv_d5090 G5；inv_nat H36_OK
+WA03	開局與月結核對	月結探針（zone36_rt.鏡像檢查 → nat36_w.檢查）	W['wcity']（world._h36_grid 由 zone_src water 建）	sim/world/nat36_w.py:init、檢查	EC-44c	D5269、D5090	—	test_t1795_h36_open o7；test_t3427_water_nat A1
+WA04	⚠ 讀者把水格算進國土格數	people_ai.rank_quota（軍銜名額＝格數，含水格）	水格 cell['nat']	sim/world/people_ai.py:rank_quota	—	D5269 ⚠	h36 日本多 318 格	T3429（待判）

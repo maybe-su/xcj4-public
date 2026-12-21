@@ -55,6 +55,8 @@
 | 測試版_東亞六國.csv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E6%B8%AC%E8%A9%A6%E7%89%88_%E6%9D%B1%E4%BA%9E%E5%85%AD%E5%9C%8B.csv |
 | 物產格_D1419刪除留檔.csv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E7%89%A9%E7%94%A2%E6%A0%BC_D1419%E5%88%AA%E9%99%A4%E7%95%99%E6%AA%94.csv |
 | 總表_關口_2026-10-24.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E7%B8%BD%E8%A1%A8_%E9%97%9C%E5%8F%A3_2026-10-24.md |
+| 關聯_外族地.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E5%A4%96%E6%97%8F%E5%9C%B0.tsv |
+| 關聯_水域歸屬.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E6%B0%B4%E5%9F%9F%E6%AD%B8%E5%B1%AC.tsv |
 | 36/F4_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/F4_v1.tsv |
 | 36/README.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/README.md |
 | 36/T1208_轄區改回史實_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/T1208_%E8%BD%84%E5%8D%80%E6%94%B9%E5%9B%9E%E5%8F%B2%E5%AF%A6_v1.tsv |
