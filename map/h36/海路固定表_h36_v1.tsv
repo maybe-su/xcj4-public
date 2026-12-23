@@ -1,4 +1,4 @@
-# 港對港固定海路表 h36 v1（T3112；tools/map/sea_routes_h36.py 產生，勿手改）；正本 world_h36.json sha1 23e78ef8faca
+# 港對港固定海路表 h36 v1（T3112；tools/map/sea_routes_h36.py 產生，勿手改）；正本 world_h36.json sha1 ce0cb9dd2ef0
 # 規則：sim/world/sea_fixed.py；航程＝Σ grid.edge_km（公里）；常年公里等值＝60＋60＋航程÷3；最低船級＝全程近海淺海→輕舟，否則海船；只收航程 ≤ 3240 公里 ⚠；中繼點：草案十三節沒列清單 → 本版不加 ⚠
 #節點	-62,55	-62,55	海灣
 #節點	-57,52	交趾雲屯	海灣

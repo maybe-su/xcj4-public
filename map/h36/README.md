@@ -9,7 +9,7 @@
 
 ```
 python3 tools/map/hex36_resample.py          # 產本夾 5 檔（約 35 秒；兩趟：開口逐座核無解的關改落四角格心再跑一趟）
-python3 tools/map/check_h36.py               # 驗收 C1–C28（含重跑比六檔 sha1，約 3 分鐘）；有違規回 1；例外表 check_h36_例外.tsv；--roads 印道路驗收逐段表
+python3 tools/map/check_h36.py               # 驗收 C1–C32（含重跑比六檔 sha1，約 3 分鐘）；有違規回 1；例外表 check_h36_例外.tsv；--roads 印道路驗收逐段表
 python3 tools/map/h36_open_build.py           # 開局建築_h36_v1.tsv（T1876；四角〈開局建築_36_v1〉逐座落 h36 格，約 25 秒；--check 重算比對＋C28）
 python3 tools/map/z_zone36.py --freeze       # z 區屬重核（T2469；只在 h36 格網或快照範圍改時，記 D 號）
 python3 tools/map/z_trial_report.py --before 舊 --after 新 --tsv 表 --png 圖   # z 收值前後表（邊長、zdiv、港對、單調列表）
@@ -79,3 +79,4 @@ python3 tools/map/h36_fill_cols.py           # T2470 補欄（hex36_resample 之
 | v1-wip12（第 2 關重產） | 12-09 | **併入 main＋開局 W0**（豆豆代理）：h36_westsouth（西擴二 +1,008、南擴 +84，D4425）併 main；一條指令 `python3 tools/map/regen_p2.py [--full] [--from-36]`（hex36_resample → h36_open_build → w0_h36 → h36_yazhai_v2 → check_w0_h36〔＋check_h36〕）；新正本〈開局_W0_h36_v1.json〉（zone36、B_c、x_c、enc36、開局 nation、外族地、水域、高原人工核）與四張 tsv、〈開局關港壓寨_h36_v1.tsv〉；本檔「轄區」「nation」鍵不動（面量分組）。check_h36 C1–C28 違規 0、W1–W11 違規 0、連跑兩次逐位相同；報告〈reports/報告_第2關地圖重產_豆豆代理_2026-12-09〉 | D4463（代決 ⚠，待三方審 Q138） |
 | v1-wip13（z 收值工具，待同批重產） | 12-09 | **T2469 z 殘值收值工具已備、正本未重產**（豆豆代理；D4483 三方審齊）：`hex36_resample` 寫 z 前照〈z區屬核准_h36_v1.json〉收值（`tools/map/z_zone36.py`）；check_h36 C29、inv_h36_geom Z1（不讀 36 母本 z）／Z2（逐格對設計值）；試跑〈reports/附表_第2關z收值試算_2026-12-09.tsv〉：改值 1,106 格（陸 57、水 1,049）、陸 > 1.2 由 27 → 0、W0 內容不變（只 `母本.world_h36` sha1 換）、面量只可耕面積與宜耕地比例微調（守恆）、兩次逐位相同；與變更單 A2＋B（D4481）、T2470 同批 `regen_p2.py --full --finalize-w0` 重產 | D4483（＋本批代決號） |
 | v1（第 2 關重產 12-18） | 12-18 | `regen_p2.py --full --d5090`（豆豆）：T3116 腹地無主（D5084）、**D5090 地格沒有國籍**（開局_W0 刪 nation、sim zone_src 由轄區→城→國推；world_h36 nation 改 `面量組` 代號，代號表〈data/map/36/面量組表_h36_v1.json〉只給產生器與 check_h36）、T3134 江格修細（94→86）、香取海改海、〈data/map/36/h36人工核_v1.tsv〉34 列（GEM-70 地形、八丈 53,10、對馬接島 21,12）、小島高程補值（含澎湖）、外族地 754（黔北宋羈縻州峒、奧尻蝦夷）；check_w0 W14–W17、check_h36 C1–C31 違規 0；人口 121,763,866 不變；〈報告_第2關預覽_T3116_T3134_豆豆〉 | 凍結 D 待歐歐記 |
+| v1.1（主糧改正） | 12-23 | 母本改主糧後 `regen_p2.py --full` 重產（歐歐代理，T3600）：只有 `attr` 主糧、乾濕、田樣三欄變，共 135 格（畫面會變 16 格，〈reports/美術3D/給美術的格號清單_主糧修正_T3600_2026-12-23〉）；地形、轄區、城、道路、河、關口、港、開局_W0 內容、開局建築都沒變。跟著換雜湊的檔：對照表頭、新城擺法候選、開局_W0 的 `母本`、海路固定表表頭 | D5394 |

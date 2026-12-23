@@ -65,6 +65,8 @@
 | 36/h36人工核_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/h36%E4%BA%BA%E5%B7%A5%E6%A0%B8_v1.tsv |
 | 36/world_36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/world_36.json |
 | 36/主城治所_T1820_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%B8%BB%E5%9F%8E%E6%B2%BB%E6%89%80_T1820_v1.tsv |
+| 36/主糧修正_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%B8%BB%E7%B3%A7%E4%BF%AE%E6%AD%A3_v1.tsv |
+| 36/主糧兩表_例外_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%B8%BB%E7%B3%A7%E5%85%A9%E8%A1%A8_%E4%BE%8B%E5%A4%96_v1.tsv |
 | 36/修正紀錄_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%BF%AE%E6%AD%A3%E7%B4%80%E9%8C%84_v1.1.tsv |
 | 36/北延區快照_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%8C%97%E5%BB%B6%E5%8D%80%E5%BF%AB%E7%85%A7_v1.json |
 | 36/北延重切_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E5%8C%97%E5%BB%B6%E9%87%8D%E5%88%87_v1.tsv |
