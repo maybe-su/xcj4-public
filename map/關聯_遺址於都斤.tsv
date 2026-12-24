@@ -1,6 +1,7 @@
-# 關聯_遺址於都斤 v1.0（12-22 豆豆代理 T3431、D5337；D4794 格式；規則層：大地圖六角 60、h36；30 年經濟、戰棋不涉）
+# 關聯_遺址於都斤 v1.1（12-23 豆豆代理 T3509、D5433：YD03 補 h36 格號、新增 YD04；v1.0（12-22 豆豆代理 T3431、D5337；D4794 格式；規則層：大地圖六角 60、h36；30 年經濟、戰棋不涉）
 # 寫死格號集中在 sim/world/grid.py；口徑：YUDUJIN＝格鍵 q,r；RUINS、TANGMU_EV_CELL＝地圖欄列（呼叫端換鍵）；h36 欄列即格鍵
 編號	項目	影響誰	被誰影響	程式生效點	規則表條目	D號	數值出處	測試
 YD01	於都斤格在本國 → 草原君主正統 ＋5（失去扣回）	國家正統 legit（legit_fx）→ 忠誠、繼承等讀正統者	格國籍（六角 60 cell['nat']；h36 nat36_w.nat_of）；君主出身＝草原	sim/world/people_ai.py:yudujin_nat、legit_fx；grid.YUDUJIN、H36_YUDUJIN	EC-51	D5337、D5271、D5090	13.5（#135）＋5 ⚠	test_t3431_yudujin L1、Y1、Y2（改壞 colrow）；test_t3417_t3419 H3、H4
 YD02	遺址十處 → 所屬城十藝	城十藝 ruin_now（arts_now）	格轄區（六角 60 cell['zone']；h36 zone36）；移入滿 6 個月	sim/world/econ_w.py:ruins_month；grid.RUINS、H36_RUINS	EC-51	D5337、D5271	6.6、23.1 遺址表	test_t3431_yudujin L2、L2b；test_t3417_t3419 H1、H3、H4
-YD03	東莞格 → 皇姑認親食邑	tangmu_w.huanggu → grant	格轄區（廣州）、田地級	sim/world/tangmu_w.py:ev_cell；grid.TANGMU_EV_CELL	—	D5337 ③	D2001	test_t3431_yudujin L3；⚠ h36 無格號（T3509）
+YD03	東莞格 → 皇姑認親食邑（六角 60 欄列 (198,115)；h36 (-37,48)）	tangmu_w.huanggu → grant	格轄區（廣州）、田地級	sim/world/tangmu_w.py:ev_cell、ev_target；grid.TANGMU_EV_CELL、H36_TANGMU_EV_CELL	EC-51	D5433；D5337 ③；T3509	D2001；22.75N 114.1E 推 2.6 公里	test_t3509_tangmu_h36 T0–T2（改壞 EV_MUT hex60）；test_t3431_yudujin L3
+YD04	格史實人口（湯沐邑口糧、港口割地分人口）	tangmu_w.cell_pop、harvest_eq；econ_w.cede_share	〈格人口〉（六角 60 五檔；四角、h36 經 econ36.open_ 讀各自的檔）	sim/world/tangmu_w.py:gpop	EC-51	D5433；D3192；T3509	h36 修前 3,363 轄區格命中 0	test_t3509_tangmu_h36 T3（改壞 GPOP_MUT hex60）

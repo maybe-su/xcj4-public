@@ -63,6 +63,8 @@
 | 36/T1208_轄區改回史實_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/T1208_%E8%BD%84%E5%8D%80%E6%94%B9%E5%9B%9E%E5%8F%B2%E5%AF%A6_v1.tsv |
 | 36/check36_例外.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/check36_%E4%BE%8B%E5%A4%96.tsv |
 | 36/h36人工核_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/h36%E4%BA%BA%E5%B7%A5%E6%A0%B8_v1.tsv |
+| 36/h36物產人工核_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/h36%E7%89%A9%E7%94%A2%E4%BA%BA%E5%B7%A5%E6%A0%B8_v1.tsv |
+| 36/h36補欄_map4_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/h36%E8%A3%9C%E6%AC%84_map4_v1.tsv |
 | 36/world_36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/world_36.json |
 | 36/主城治所_T1820_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%B8%BB%E5%9F%8E%E6%B2%BB%E6%89%80_T1820_v1.tsv |
 | 36/主糧修正_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E4%B8%BB%E7%B3%A7%E4%BF%AE%E6%AD%A3_v1.tsv |
@@ -95,6 +97,7 @@
 | 36/擬改_蒙古領地重劃_v3.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E8%92%99%E5%8F%A4%E9%A0%98%E5%9C%B0%E9%87%8D%E5%8A%83_v3.tsv |
 | 36/擬改_轄區整形_可拿建築_v3.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E8%BD%84%E5%8D%80%E6%95%B4%E5%BD%A2_%E5%8F%AF%E6%8B%BF%E5%BB%BA%E7%AF%89_v3.tsv |
 | 36/擬改_高昌立國_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%93%AC%E6%94%B9_%E9%AB%98%E6%98%8C%E7%AB%8B%E5%9C%8B_v1.tsv |
+| 36/新城預留_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E5%9F%8E%E9%A0%90%E7%95%99_h36_v1.tsv |
 | 36/新舊格號對照_臨時_36到六角_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_36%E5%88%B0%E5%85%AD%E8%A7%92_v1.tsv |
 | 36/新舊格號對照_臨時_六角到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%96%B0%E8%88%8A%E6%A0%BC%E8%99%9F%E5%B0%8D%E7%85%A7_%E8%87%A8%E6%99%82_%E5%85%AD%E8%A7%92%E5%88%B036_v1.tsv |
 | 36/日本令制國_真實經緯_v1.1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E6%97%A5%E6%9C%AC%E4%BB%A4%E5%88%B6%E5%9C%8B_%E7%9C%9F%E5%AF%A6%E7%B6%93%E7%B7%AF_v1.1.tsv |
@@ -123,6 +126,7 @@
 | 36/灣格補灣_v3.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC%E8%A3%9C%E7%81%A3_v3.tsv |
 | 36/灣格預留_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%81%A3%E6%A0%BC%E9%A0%90%E7%95%99_v1.tsv |
 | 36/特產補圖_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E7%89%B9%E7%94%A2%E8%A3%9C%E5%9C%96_v1.tsv |
+| 36/草原人口目標_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E8%8D%89%E5%8E%9F%E4%BA%BA%E5%8F%A3%E7%9B%AE%E6%A8%99_h36_v1.tsv |
 | 36/西擴_舊新格對照_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E8%A5%BF%E6%93%B4_%E8%88%8A%E6%96%B0%E6%A0%BC%E5%B0%8D%E7%85%A7_v1.tsv |
 | 36/道路幹線_v2.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E9%81%93%E8%B7%AF%E5%B9%B9%E7%B7%9A_v2.tsv |
 | 36/道路渡口_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/%E9%81%93%E8%B7%AF%E6%B8%A1%E5%8F%A3_v1.tsv |
@@ -166,6 +170,7 @@
 | h36/z區屬核准_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/z%E5%8D%80%E5%B1%AC%E6%A0%B8%E5%87%86_h36_v1.json |
 | h36/國籍異動_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9C%8B%E7%B1%8D%E7%95%B0%E5%8B%95_W0_h36_v1.tsv |
 | h36/城市異動_給美術.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9F%8E%E5%B8%82%E7%95%B0%E5%8B%95_%E7%B5%A6%E7%BE%8E%E8%A1%93.tsv |
+| h36/城邊水系核對_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9F%8E%E9%82%8A%E6%B0%B4%E7%B3%BB%E6%A0%B8%E5%B0%8D_v1.tsv |
 | h36/對照_h36到36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B0%8D%E7%85%A7_h36%E5%88%B036_v1.tsv |
 | h36/山脊缺口_53關_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%B1%B1%E8%84%8A%E7%BC%BA%E5%8F%A3_53%E9%97%9C_h36_v1.tsv |
 | h36/挪格紀錄_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E6%8C%AA%E6%A0%BC%E7%B4%80%E9%8C%84_v1.tsv |
