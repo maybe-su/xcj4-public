@@ -1,0 +1,6 @@
+# 關聯_道路過關 v1.0（12-25 歐歐代理 D5994；T4100）：開局幹線怎麼挑路、過關、過河。規則層＝大地圖六角 36（四角母本同一張幹線表）
+編號	項目	影響誰	被誰影響	程式生效點	規則表條目	D號	數值出處	測試
+RG01	幹線表（起、迄、經過點；`名稱@經緯`＝兩格內、`名稱@經緯!`＝必經到格）	RG02 路段、美術道路	史實路名與出處	data/map/36/道路幹線_v2.tsv、tools/map/hex36_rejudge.py:roads、tools/map/roads36_v2.py:resolve	—	D5994 D3018	59 條	tools/map/check_h36.py C13
+RG02	正本道路路段、道路格	補給網、行軍耗點、修路、市場距離、美術	RG01、地形成本（平地 1、丘陵 2、淺山 3）、RG03、RG04	tools/map/hex36_rejudge.py:roads	—	D5994	767 格	tools/map/test_h36_roads_norevisit.py
+RG03	渡口：路過河只准走渡口；四角自動補名跟正式渡口同邊就不寫	RG02、美術渡口、渡口類型表	data/map/36/道路渡口_v1.tsv、〈附表_T2427渡口類型〉	tools/map/hex36_edges.py:fords、tools/map/h36_fill_cols.py:apply	—	D5994	新增福州南臺浮橋 -18,37,2（實橋）	check_h36 C11、h36_fill_cols K3
+RG04	關口路進出側：路要從一側進、另一側出	要不要改 RG01、補渡口	關口開口逐座、山脊界壕斷崖邊	tools/map/pass_side_h36.py:run	—	D5994	149 座：過 76、到關為止 3、沒真的過 3、沒有路 67	tools/map/pass_side_h36.py --strict

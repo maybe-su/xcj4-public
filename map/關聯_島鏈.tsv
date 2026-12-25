@@ -1,0 +1,8 @@
+# 關聯_島鏈 v1.0（12-25 歐歐代理 D5990；T4043、D5949）：琉球到巴丹九座島＋東南圖緣海面。規則層＝大地圖六角 36 正本與 36 四角母本
+編號	項目	影響誰	被誰影響	程式生效點	規則表條目	D號	數值出處	測試
+IS01	九座島的四角格、地形、高低	六角正本地形、海岸、美術島形與海深	真實經緯（ETOPO1 陸點核過）、D5949 落點	tools/map/isle36.py:ISLES	—	D5990 D5949	高程、坡度＝ETOPO1；蘭嶼 552、巴丹北端 219 公尺照文獻	tools/map/check36.py 保底島
+IS02	島落哪個六角	IS01 之後的海岸、人口、轄區	母本鍵〈島鏈〉六角落點	tools/map/hex36_resample.py:isle_targets	—	D5990 D5949	16,30／11,38／9,40／5,44／-1,47／-7,41／-16,49／-17,51／-18,55	tools/invariants/inv_outer_src.py S1、S2
+IS03	島四周一圈淺海近海	船級可航（輕舟、江船只走近海，D966）、海路表、美術海色	母本鍵〈島鏈〉淺海圈島（九座＋那霸、奄美、宮古、八重山）	tools/map/isle36.py:build、tools/map/hex36_resample.py:attrs	—	D5990 D5949	—	inv_outer_src S3
+IS04	東南圖緣海面往外兩圈	海路尋路、水域歸屬（無主）、放大區屬核准檔（重核）	北緯 29.6 以南、東經 119.5 以東的既有圖緣	tools/map/isle36.py:build	—	D5990	四角 145 格、六角 153 格；經緯外推、水深 ETOPO1	check_h36 C29
+IS05	島上人口	格人口、未編戶、按司地兵力（OL15）	〈格人口_測試版〉只有蘭嶼 673 人；其餘 0	sim/econ36.py:h36_parents、sim/econ36.py:h36_anchor、tools/map/hex36_resample.py:quantities	—	D5990；D4558	蘭嶼 673 從台灣南端五格照人口比例歸位；全圖 121,763,866 不變	check_h36 C1、inv_outer_src S4
+IS06	歸屬	建港、設治、外族地（關聯_外族地 OL13）	使用者 D5048、D5949：國籍不掛、無主	data/map/36/擬改_T3116_取消未入轄區國籍_v1.tsv、tools/map/w0_h36.py:natfix	EC-44b	D5990 D5992	—	inv_outer_src O2、S1

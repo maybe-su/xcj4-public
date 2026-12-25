@@ -56,7 +56,9 @@
 | 物產格_D1419刪除留檔.csv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E7%89%A9%E7%94%A2%E6%A0%BC_D1419%E5%88%AA%E9%99%A4%E7%95%99%E6%AA%94.csv |
 | 總表_關口_2026-10-24.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E7%B8%BD%E8%A1%A8_%E9%97%9C%E5%8F%A3_2026-10-24.md |
 | 關聯_外族地.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E5%A4%96%E6%97%8F%E5%9C%B0.tsv |
+| 關聯_島鏈.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E5%B3%B6%E9%8F%88.tsv |
 | 關聯_水域歸屬.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E6%B0%B4%E5%9F%9F%E6%AD%B8%E5%B1%AC.tsv |
+| 關聯_道路過關.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E9%81%93%E8%B7%AF%E9%81%8E%E9%97%9C.tsv |
 | 關聯_遺址於都斤.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/%E9%97%9C%E8%81%AF_%E9%81%BA%E5%9D%80%E6%96%BC%E9%83%BD%E6%96%A4.tsv |
 | 36/F4_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/F4_v1.tsv |
 | 36/README.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/36/README.md |
@@ -185,6 +187,7 @@
 | h36/開局建築_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E5%BB%BA%E7%AF%89_h36_v1.tsv |
 | h36/開局轄區_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E8%BD%84%E5%8D%80_W0_h36_v1.tsv |
 | h36/開局關港壓寨_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E9%97%9C%E6%B8%AF%E5%A3%93%E5%AF%A8_h36_v1.tsv |
+| h36/關口路進出側_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%8F%A3%E8%B7%AF%E9%80%B2%E5%87%BA%E5%81%B4_v1.tsv |
 | h36/關口開口逐座_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%8F%A3%E9%96%8B%E5%8F%A3%E9%80%90%E5%BA%A7_v1.tsv |
 | h36/高原人工核_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%AB%98%E5%8E%9F%E4%BA%BA%E5%B7%A5%E6%A0%B8_h36_v1.tsv |
 | japan/v2_輪廓_格寬20.npz | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/japan/v2_%E8%BC%AA%E5%BB%93_%E6%A0%BC%E5%AF%AC20.npz |
