@@ -1,0 +1,8 @@
+# 美術外掛要讀地格底層的哪幾欄（收斂案第 18 條；D6342、T4404）。這次只列清單、不動外掛；房舍排法不動。狀態改成「已接」以後，外掛程式裡找不到欄名就報紅
+欄	欄名	讀哪個檔	外掛程式	影響什麼	交給誰	狀態
+地形高度	高程	data/art3d/地格判定_h36_v1.tsv（要加欄）	art/外掛/core/fill.gd	地面起伏、草色	Codex（桌機）	待接
+水源種類	水源	data/art3d/地格判定_h36_v1.tsv（要加欄；河、淡水湖、鹹水湖、古渠）	art/外掛/core/fill.gd	水邊植物、灘地	Codex（桌機）	待接
+牧用乾濕	牧用乾濕	data/art3d/地格判定_h36_v1.tsv（要加欄；乾地有淡水往濕一級）	art/外掛/core/paint.gd	草的顏色與高矮	Codex（桌機）	待接
+主糧田樣	田樣	data/art3d/地格判定_h36_v1.tsv（要加欄）	art/外掛/homes_base.gd	水田、麥田、梯田的樣子	Codex（桌機）	待接
+宜耕	宜耕	data/art3d/地格判定_h36_v1.tsv（要加欄）	art/外掛/core/fill.gd	哪些空地能長成田	Codex（桌機）	待接
+實際田與渠田	田級	遊戲存檔（每格田級、是不是渠田）	art/外掛/homes_base.gd	畫多少田、有沒有渠	Codex（桌機）	待接

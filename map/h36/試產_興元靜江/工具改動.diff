@@ -1,0 +1,288 @@
+diff -ru '--exclude=__pycache__' a/tools/map/apply_pass_ridge_h36.py b/tools/map/apply_pass_ridge_h36.py
+--- a/tools/map/apply_pass_ridge_h36.py	2026-12-28 03:11:27.965913144 +0800
++++ b/tools/map/apply_pass_ridge_h36.py	2026-12-28 04:12:21.527930245 +0800
+@@ -157,8 +157,8 @@
+ def moved(D, N, z, B):
+     """改前改後哪座城的哪一項總量變了；江格改回陸格的，開局轄區算它旁邊那格的城（正本套完重產開局時就會是這樣）"""
+     z = {**z, **{k: z[y] for k in N['cells'] if D['cells'][k] in ('江', '湖', '海') and N['cells'][k] not in ('江', '湖', '海') for y in [near(D, k)] if y in z}}
+-    g = {k: v for k, v in N['轄區'].items() if v != D['轄區'].get(k) and D['轄區'].get(k) and k in z}          # 整格改轄區的，改後算新的城（兩城一減一加，全國總和不變）
+-    a, b = totals(D, z, B), totals(N, {**z, **g}, B); return a, [(c, f, a.get(c, {}).get(f), b.get(c, {}).get(f)) for c in set(a) | set(b) for f in sorted(set(a.get(c, {})) | set(b.get(c, {}))) if abs(a.get(c, {}).get(f, 0) - b.get(c, {}).get(f, 0)) > 1e-6]
++    g = {k: v for k, v in N['轄區'].items() if v != D['轄區'].get(k) and D['轄區'].get(k) and k in z}          # 整格改轄區的（樊城），改前改後都算新的城：格子換主人不算人田憑空增減，只抓真的多出或不見的
++    a, b = totals(D, {**z, **g}, B), totals(N, {**z, **g}, B); return a, [(c, f, a.get(c, {}).get(f), b.get(c, {}).get(f)) for c in set(a) | set(b) for f in sorted(set(a.get(c, {})) | set(b.get(c, {}))) if abs(a.get(c, {}).get(f, 0) - b.get(c, {}).get(f, 0)) > 1e-6]
+ 
+ 
+ def status(D, T): return [(r, '已套' if get(D, r['種類'], r['鍵']) == r['改後'] else '還沒套' if get(D, r['種類'], r['鍵']) == r['改前'] else '對不上') for r in T]
+diff -ru '--exclude=__pycache__' a/tools/map/check_h36.py b/tools/map/check_h36.py
+--- a/tools/map/check_h36.py	2026-12-28 03:11:27.967167455 +0800
++++ b/tools/map/check_h36.py	2026-12-28 03:20:30.029828751 +0800
+@@ -648,7 +648,8 @@
+     role_sq = {}
+     for n, ar in W['city_area'].items():
+         sqr = {r: (x, y) for x, y, r in D['city_area'][n]}
+-        for x, y, r in ar: role_sq[(x, y)] = sqr[r]
++        for x, y, r in ar:
++            if r in sqr: role_sq[(x, y)] = sqr[r]                                 # 島港（開京第五格，D6526）四角沒有對應角色格，照一般格驗
+     rsqs = set(role_sq.values())
+     landv = {s_: sq_val(s_) for s_ in SC if SC[s_] not in WATER}
+     for s_ in landv: landv[s_]['宜耕地比例'] = float(farm[s_]['宜耕地比例'])
+diff -ru '--exclude=__pycache__' a/tools/map/check_w0_h36.py b/tools/map/check_w0_h36.py
+--- a/tools/map/check_w0_h36.py	2026-12-28 03:11:27.966582867 +0800
++++ b/tools/map/check_w0_h36.py	2026-12-28 03:20:40.931912241 +0800
+@@ -97,6 +97,7 @@
+         viol('W12', '%s 籍 %d 格 %s 被 %s 包圍' % (n0, len(comp), '、'.join(sorted(comp, key=P)), rim.pop()))
+ # ---------------- W13 新城、改址城城區格數＝place_city 結果（變更單 B，T2467）
+ sys.path.insert(0, os.path.join(ROOT, 'tools', 'map')); import city_pick as CP
++_NCROW = CP.newcity_rows(ROOT)
+ _ncf = arg('--ncand', ROOT + '/data/map/h36/' + CP.NEWCITY_CAND)
+ NCAND = json.load(open(_ncf, encoding='utf-8'))['新城'] if os.path.exists(_ncf) else None
+ _PORTC = collections.defaultdict(set)
+@@ -114,9 +115,22 @@
+     def _ok(k, n=n, v=v, gu=gu, occ=occ):
+         if k == v['城格']: return True
+         return land(k) and k not in occ and k not in EXO and NAT.get(k) == v['國'] and not (_PORTC.get(k, set()) - {n} - gu)
+-    want, why = CP.select_new_city(cd, _ok, land_ok=lambda x: land(x) and not D['attr'].get(x, {}).get('絕嶺'))
++    want, why = CP.select_new_city(cd, _ok, land_ok=lambda x: land(x) and not D['attr'].get(x, {}).get('絕嶺'), fix=frozenset((_NCROW.get(n, {}).get('四格指定') or '').split()))
+     if sorted(x for x, _ in want) != sorted(x for x, _ in ar):
+         viol('W13', '%s 城區 %s ≠ place_city 重算 %s（%s）' % (n, '、'.join(x for x, _ in ar), '、'.join(x for x, _ in want), why))
++# W19（T4546 ④）：每座城（原城＋新城、改址城）城區格不准有關、不准險峻、不准絕嶺；城區連成一片（隔水的「島港」格另有港，不算斷）
++_PC = {'%d,%d' % (p[0], p[1]): p[3] for p in D['passes']}
++for n, ar in area.items():
++    isl = {'%d,%d' % (q, r) for q, r, ro in D['city_area'].get(n, []) if ro == '島港'}
++    for k in ar:
++        a_ = D['attr'].get(k, {})
++        if k in _PC: viol('W19', '%s 城區格 %s 有關 %s' % (n, k, _PC[k]))
++        if a_.get('險峻') in (1, '1') or a_.get('絕嶺') in (1, '1'): viol('W19', '%s 城區格 %s 是險峻或絕嶺' % (n, k))
++    core = [k for k in ar if k not in isl]; seen = {core[0]}; st = [core[0]]
++    while st:
++        for m in nb(st.pop()):
++            if m in core and m not in seen: seen.add(m); st.append(m)
++    if len(seen) != len(core): viol('W19', '%s 城區沒有連成一片 %s' % (n, core))
+ # ---------------- 普查 2°×2°
+ blk = collections.defaultdict(collections.Counter); nocat = []
+ for k in D['cells']:
+diff -ru '--exclude=__pycache__' a/tools/map/city_pick.py b/tools/map/city_pick.py
+--- a/tools/map/city_pick.py	2026-12-28 03:11:27.965941259 +0800
++++ b/tools/map/city_pick.py	2026-12-28 03:20:30.031897110 +0800
+@@ -7,6 +7,7 @@
+ 
+ 列（row）格式＝(分, 擺法, 指派, 角色分, 額外, 不合角色集)：擺法＝排序後格 tuple、指派＝另 3 格依角色順序的格 tuple、不合角色集＝frozenset。
+ """
++import os
+ RELAX = ('田二', '田', '市', '港')   # 角色基本功能全部擺法都不過時的放寬順序（D3798 ③：內陸城港角色不硬造深山港）
+ 
+ 
+@@ -52,7 +53,7 @@
+     return rows, frozenset(zhou), roles, frozenset(cut)
+ 
+ 
+-def select_new_city(cand, scope_ok, land_ok=None):
++def select_new_city(cand, scope_ok, land_ok=None, fix=None):
+     """開局新城、改址城的實際城區格（〈遷治所〉三之〇 (d) 4／3／1 格；三之二之一擺棋 bench6.city_area 同序）：
+       ① 4 格：place_city 同一套候選（硬條件、地理評分、放寬順序、吞州治；已排除 C18 切割擺法）再加範圍篩 scope_ok(格) → pick
+       ② 都不成 → 3 格＝城格＋兩個相鄰（彼此也相鄰）、過範圍與 land_ok 的格（市、田；⚠ 代決：沿用 bench6「城格＋兩個相鄰陸格」）
+@@ -61,11 +62,14 @@
+     castle = cand['城格']; c0 = _P(castle)
+     rows, zhou, roles, cut = rows_of(cand)
+     ok_rows = [r for r in rows if r[1] not in cut and all(scope_ok(_K(c)) for c in r[1])]
++    if fix:                                          # 新城表「四格指定」（D6600、D6604）：城區只准用這四格，角色照同一支 pick 配；不在合法擺法裡就停，不硬蓋
++        ok_rows = [r for r in ok_rows if {_K(c) for c in r[1]} == set(fix)]
++        if not ok_rows: raise SystemExit('city_pick：城格 %s 指定的四格 %s 不是合法擺法' % (castle, ' '.join(sorted(fix))))
+     best, legal = pick(ok_rows, zhou)
+     if best is not None:
+         rl = roles[(best[1], best[2])]
+         why = '4 格（place_city 同一套；候選 %d 擺法、範圍與 C18 篩後 %d；%s）' % (len({r[1] for r in rows}), len({r[1] for r in ok_rows}),
+-                                                               ('放寬 ' + '、'.join(sorted(best[5]))) if best[5] else '無放寬')
++                                                               (('放寬 ' + '、'.join(sorted(best[5]))) if best[5] else '無放寬') + ('；四格照新城表指定' if fix else ''))
+         return [(castle, '城')] + [(_K(c), ro) for c, ro in zip(best[2], rl)], why
+     land_ok = land_ok or scope_ok
+     nb = [(c0[0] + a, c0[1] + b) for a, b in HEX6]
+@@ -78,6 +82,12 @@
+ 
+ 
+ # 新城表與候選檔（hex36_resample、w0_h36、check_w0_h36、regen_p2 共用）
+-NEWCITY_TSV = 'data/map/36/擬改_新城_v3.2.tsv'
++NEWCITY_TSV = os.environ.get('H36_NEWCITY_TSV') or 'data/map/36/擬改_新城_v3.3.tsv'
++def newcity_rows(root):
++    """新城表 → {城名: 列}（w0_h36、check_w0_h36 共用）"""
++    L = [l.rstrip('\n').split('\t') for l in open(os.path.join(root, NEWCITY_TSV), encoding='utf-8') if l.strip() and not l.startswith('#')]
++    return {a[L[0].index('城名')]: dict(zip(L[0], a)) for a in L[1:]}
++
++
+ NOT_MERGED = ('益都府',)          # 新城表標「試算、未合入」（殘差查清才合入，T2401 ②）
+ NEWCITY_CAND = '新城擺法候選_h36_v1.json'
+diff -ru '--exclude=__pycache__' a/tools/map/h36_city_faces.py b/tools/map/h36_city_faces.py
+--- a/tools/map/h36_city_faces.py	2026-12-28 03:11:27.966919142 +0800
++++ b/tools/map/h36_city_faces.py	2026-12-28 03:22:15.829912537 +0800
+@@ -115,7 +115,7 @@
+         lo = [f for f in FACES if v['faces'][f]['need'] == '陸或船']
+         si = [f for f in FACES if v['faces'][f]['單格']]
+         nboat += len(bo) and 1; nwater += len(wa); nlo += len(lo); nsingle += len(si)
+-        cells = ' '.join('%s%s' % (kk((a[0], a[1])), a[2]) for a in sorted(v['cells'], key=lambda a: ['城', '市', '港', '田', '田二'].index(a[2])))
++        cells = ' '.join('%s%s' % (kk((a[0], a[1])), a[2]) for a in sorted(v['cells'], key=lambda a: ['城', '市', '港', '田', '田二', '島港'].index(a[2])))
+         print('| %s | %s | %s | %s | %d | **%d** | %s | %s | %s | %d | %s |' % (
+             n, fr, cells, '／'.join(desc(f) for f in FACES), v['ring'], need, '、'.join(ex) or '—', '、'.join(bo) or '—', '、'.join(wa) or '—', len(lo), '、'.join(si) or '—'))
+     nc = len(W['city_area'])
+diff -ru '--exclude=__pycache__' a/tools/map/h36_open_build.py b/tools/map/h36_open_build.py
+--- a/tools/map/h36_open_build.py	2026-12-28 03:11:27.966634039 +0800
++++ b/tools/map/h36_open_build.py	2026-12-28 03:19:09.219964239 +0800
+@@ -344,7 +344,7 @@
+                 ndir += 1; bad.append(('C28', '直讀：%s %s 不在同資源 h36 軍產格 %s' % (r['城'], k, r['h36格'])))
+         if k != '城堡' and k not in PORTS and h in PASSW:
+             ndir += 1; bad.append(('C28', '直讀：%s %s 壓關口格 %s' % (r['城'], k, r['h36格'])))
+-        if k != '城堡' and h in MTNW:
++        if k != '城堡' and h in MTNW and not (k in PORTS and h in CAREA):      # 開京江華（D6526）：山城就是主城這一邊的牆，城內港本來就跟它同格
+             ndir += 1; bad.append(('C28', '直讀：%s %s 壓山城格 %s' % (r['城'], k, r['h36格'])))
+         if k in PORTS and (h[0], h[1], k) not in PORTW:
+             ndir += 1; bad.append(('C28', '直讀：%s %s 不在 h36 ports 同種格 %s' % (r['城'], k, r['h36格'])))
+diff -ru '--exclude=__pycache__' a/tools/map/hex36_resample.py b/tools/map/hex36_resample.py
+--- a/tools/map/hex36_resample.py	2026-12-28 03:11:27.966121545 +0800
++++ b/tools/map/hex36_resample.py	2026-12-28 04:21:08.760021136 +0800
+@@ -1932,7 +1932,7 @@
+ 
+ 
+ def new_city_candidates(R, W):
+-    """變更單 B（T2467；D4477、D4481）：開局新城、改址城（〈擬改_新城_v3.2〉判定＝新城／改址，益都府未合入除外）的四格擺法候選。
++    """變更單 B（T2467；D4477、D4481）：開局新城、改址城（〈擬改_新城_v3.3〉判定＝新城／改址，益都府未合入除外）的四格擺法候選。
+     跟開局 29 城同一個擺法函式 place_city（硬條件、地理評分權重全同；T1793〈〇之二.8〉7「新城擺法函式照抄同一權重」），城格固定＝新城表 h36 城格；
+     在 29 城都落格、拓撲兩輪做完之後算（已佔格＝29 城城區〔含改址前的舊城，即故城〕），C18 切割照 city_cuts 同口徑逐擺法標「切割」。
+     港角色：另 3 格有可當港的格 → 市田港，否則市田田二（T1793 1.3 ④ 內陸以田二代港）。
+diff -ru '--exclude=__pycache__' a/tools/map/regen_p2.py b/tools/map/regen_p2.py
+--- a/tools/map/regen_p2.py	2026-12-28 03:11:27.965410752 +0800
++++ b/tools/map/regen_p2.py	2026-12-28 04:07:05.884619408 +0800
+@@ -56,6 +56,14 @@
+         shutil.rmtree(tmp, ignore_errors=True)
+ 
+ 
++def patch_passes(h=None):
++    """〈關與山脊變更_v1〉全部組套進剛重取樣的正本，新城擺法候選記的 world_h36 sha1 跟著換；開局轄區、建築（守恆帳用）讀上一版"""
++    h = h or H; wp = os.path.join(h, 'world_h36.json'); import h36_fill_cols as FC
++    old = FC.sha_nl(wp); r = run('tools/map/apply_pass_ridge_h36.py', '--apply', '--組', '全部', ok=(0, 1))
++    if '已寫' not in r.stdout: sys.exit('regen_p2：關與山脊變更表套不上\n' + r.stdout[-2000:] + r.stderr[-1500:])
++    return r.stdout.strip()[-600:] + '\n' + FC.restamp_candidates(h, old, FC.sha_nl(wp))
++
++
+ # ---------------- --map4（第 4 關前變更單 v2：T3341、T3339、T3359、T3633、T3635）----------------
+ def shadow(d):
+     """試跑根目錄：data 整份實體複製，其他目錄用連結 → 每支工具照正式路徑讀寫，卻只碰得到這一份（正本一個字不動）。
+@@ -273,6 +281,7 @@
+     print('36 母本 world_36.json', sha(os.path.join(R, 'data/map/36/world_36.json')))
+     run('tools/map/hex36_resample.py')
+     run('tools/map/h36_fill_cols.py')                                          # T2470 補欄：world_h36 寫出後、W0 前（W0 記母本 sha1）
++    print(patch_passes())                                                      # 1b2 關、山脊、路、險峻、水關、主城換格的人工改動表（T4546；重取樣做不出這些，不接這步就會洗掉）
+     # 變更單 A（12-09）：開局建築表改照開局_W0 zone36 落格 → 順序改成 W0 → 開局建築 → W0 再跑一次驗不動點
+     #（W0 只讀建築表的城別與軍產格固定座，與一般座落哪格無關；不動點不成立就停）
+     print(w0(H, H))
+diff -ru '--exclude=__pycache__' a/tools/map/w0_h36.py b/tools/map/w0_h36.py
+--- a/tools/map/w0_h36.py	2026-12-28 03:11:27.966887154 +0800
++++ b/tools/map/w0_h36.py	2026-12-28 04:21:08.758124447 +0800
+@@ -4,7 +4,7 @@
+ 權威規則（本工具只照寫、不另訂）：
+   〈草案_遷治所與合併城〉v0.5.7 三之六 2之一「W0 開局管線」（D4456 定稿、D4452 單一寫入口 B、D4459 只刪吉州）
+   〈草案_轄區整形〉v0.5.5 第三節規則 1–7、4.1 甲案（同批加層）、4.2之一 高原人工核
+-  〈報告_國籍補齊〉判準 1–9＋〈data/map/36/擬改_國籍補齊_v1.tsv〉；新城〈data/map/36/擬改_新城_v3.2.tsv〉（益都府列「試算、未合入」→ 不合入）
++  〈報告_國籍補齊〉判準 1–9＋〈data/map/36/擬改_國籍補齊_v1.tsv〉；新城〈data/map/36/擬改_新城_v3.3.tsv〉（益都府列「試算、未合入」→ 不合入）
+   〈草案_T2452國籍寫入〉v0.3.1（D4461）：開局國籍＝本工具寫的 nation；轄區格國籍由城推出
+   水域：tools/map/water_owner36_plan.py 規則（湖六鄰多數、江兩岸同國、海①港口領地②近岸 3 圈）
+ 順序：①國籍補齊（含高原人工核後的 is_plateau）→ ②新城、改址落點（城區照 place_city 排 4／3／1 格，變更單 B）→ ③故城（舊潭州城區整組歸邵州，B_c 外登 enc36）→ ④定心 → ⑤甲案層數 × 定界聯解（同批加層、外層 60 輪、內層 10 輪）
+@@ -20,7 +20,7 @@
+ sys.path.insert(0, ZQ); sys.path.insert(0, os.path.join(ROOT, 'tools', 'map'))
+ sys.path.insert(0, os.path.join(ROOT, 'tools', 'map'))
+ import city_pick as CP           # 新城擺法挑最佳（與 hex36_resample.place_city 同一支 pick；變更單 B，T2467）
+-NEWCITY_TSV = CP.NEWCITY_TSV     # 'data/map/36/擬改_新城_v3.2.tsv'
++NEWCITY_TSV = CP.NEWCITY_TSV     # 'data/map/36/擬改_新城_v3.3.tsv'
+ NATFIX_TSV = 'data/map/36/擬改_國籍補齊_v1.tsv'
+ T3116_TSV = 'data/map/36/擬改_T3116_取消未入轄區國籍_v1.tsv'   # D5084：格歸屬只剩三種（城轄區、外族地、無主）
+ NOT_MERGED = CP.NOT_MERGED       # ('益都府',) 新城表標「試算、未合入」（殘差查清才合入，T2401 ②；歐歐 12-09 08:2x 要對齊 1）
+@@ -176,7 +176,9 @@
+     if any(x in nm for x in NOT_MERGED): continue
+     if r['地板（九成）']: FLOOR_TAB[nm] = float(r['地板（九成）'])
+     if r['判定'] in ('新城', '改址'):
+-        NEWC.append(dict(name=nm, nat=r['國'], cell=r['h36城格'].replace(' ', ''), kind=r['判定'], old=r['舊城'] if r['舊城'] != '—' else None, snap=float(r['區內人口（＝本城快照，轄區稿 4.1 第 1 點）'])))
++        NEWC.append(dict(name=nm, nat=r['國'], cell=r['h36城格'].replace(' ', ''), kind=r['判定'], old=r['舊城'] if r['舊城'] != '—' else None, snap=float(r['區內人口（＝本城快照，轄區稿 4.1 第 1 點）']),
++                         fix=frozenset((r.get('四格指定') or '').split()), cen=(r.get('開局定心') or '').strip() or None))
++        if (r.get('開局層下限') or '').strip(): conf.LAYER_MIN[nm] = int(r['開局層下限'])
+ GUCHENG = {}                    # 故城名 → dict(area, host, L)
+ # 變更單 B（T2467；D4477、D4481）：新城、改址城開局城區照 place_city 系統排 4／3／1 格（〈遷治所〉v0.5.7 三之〇 (d)；T1793〈〇之二.1〉6、D3794、D3777）
+ #   候選＝hex36_resample.new_city_candidates（place_city 同一套硬條件、評分、C18）；這裡只加「範圍」篩（三之〇：三處只差範圍與距離）再用同一支 pick：
+@@ -211,7 +213,7 @@
+         old = c['old']; ov = CITY.pop(old)
+         GUCHENG[old] = dict(area=list(ov['area']), host=c['name'], L=ov.get('L0'), nat=ov['nat'])
+         for a in ov['area']: BA.AREA_OF[a] = c['name']          # 故城城區格：他城不得拿；整組歸掛靠治所（W0 ③）
+-    ar, why = CP.select_new_city(cd, _scope(c), land_ok=lambda x: land(x) and not _W0['attr'].get(x, {}).get('絕嶺'))
++    ar, why = CP.select_new_city(cd, _scope(c), land_ok=lambda x: land(x) and not _W0['attr'].get(x, {}).get('絕嶺'), fix=c['fix'])
+     NEWAREA_WHY[c['name']] = why; c['area'] = ar
+     CITY[c['name']] = dict(area=[x for x, _ in ar], role={ro: x for x, ro in ar}, nat=c['nat'], fac='州縣', L0=NEW_CAP[c['nat']], pop_w=c['snap'] / 1e4, kind=c['kind'])
+     for x, _ in ar: BA.AREA_OF[x] = c['name']
+@@ -244,12 +246,14 @@
+     ——第 3 關 ②b 起改呼叫 sim/world/zone36_w.qual（時期＝開局），開局與執行期同一支（計畫 v0.2 第三節 ⚠2）"""
+     return ZW.qual(n, k, F0, '開局')
+ 
++# 新城、改址城坐在哪個府州，那個府州就歸它（①史實行政）：〈格人口_36〉的歸屬城是還沒有新城時寫的，興元府那幾格還記成都，會把城外一格的米倉關判給成都（T4546）
++NEWLAB = {GE.H2LAB[c['cell']]: c['name'] for c in NEWC if GE.H2LAB.get(c['cell'])} if os.environ.get('W0H_MUT') != 'nonewlab' else {}
+ def resolve_k(k, ns):
+     """重疊格 D905：①史實所屬（跨部）②史實行政（府州 ≥ 60%）③地形阻隔 ④距離；最後穩定城號"""
+     if len(ns) == 1: return ns[0], None
+     c0 = [c for c in ns if CITY[c]['nat'] == GE.H2OWN.get(k)]
+     if len({CITY[c]['nat'] for c in ns}) > 1 and len(c0) == 1: return c0[0], '①史實所屬'
+-    c1 = GE.lab2city(GE.H2LAB.get(k, ''))
++    c1 = NEWLAB.get(GE.H2LAB.get(k, '')) or GE.lab2city(GE.H2LAB.get(k, ''))
+     if c1 in ns: return c1, '①史實行政'
+     cs = sorted(ns, key=lambda n: (GE.COST[n].get(k, 999), BA.steps_to_area(n, k), CID[n]))
+     a, b = cs[0], cs[1]
+@@ -319,6 +323,16 @@
+         cen[n] = best if (best is not None and gain(best) > g0) else None
+     return cen
+ 
++def new_centers(LV):
++    """新城表「開局定心」欄（D6604）：指定格要是本國陸格、離城區不超過定心寬度（同 pick_centers：min(4, ⌈層半徑 ÷ 2⌉)）；不合就停"""
++    RR = {1: 2, 2: 4, 3: 5, 4: 7, 5: 9, 6: 10, 7: 11, 8: 13, 9: 15, 10: 16}; out = {}
++    for c in NEWC:
++        if not c['cen']: continue
++        n, k = c['name'], c['cen']; w = min(4, math.ceil(RR[LV[n]] / 2)); d = min(hd(P(k), P(a)) for a in CITY[n]['area'])
++        if not land(k) or GE.NATX.get(k) != c['nat'] or d > w: raise SystemExit('w0_h36：%s 開局定心 %s 不合（要本國陸格、離城區 ≤ %d 圈；現在 %d 圈）' % (n, k, w, d))
++        out[n] = k
++    return out
++
+ # ================= ④之二 退地補歸（GEM-160 必修 4 ①；變更單 v2.3） =================
+ #   兩份人口併成一份後，有些原本在城裡的格掉到所有城的預算集外。幾萬人的熟地不直接無主：照 D905 歸給鄰近的本國城。
+ #   條件（全看格與城的狀態，不看國名）：①在退地表上（regen_p2 2a 寫：併人口前在城裡、併後無主）②≥ 5,000 人（同谷地門檻）③史實所屬＝原城的國（不換國）
+@@ -388,6 +402,7 @@
+     CENTER.clear()
+     LVa, _, _, _ = run_solve()
+     CENTER.update(pick_centers(LVa))
++    CENTER.update(new_centers(LVa))
+     LV, J, why, INFO = run_solve()
+     CEN_ROUNDS = 1
+     Bf = {n: sorted(STATE['B'][n], key=P) for n in STATE['B']}; Xf = {n: sorted(STATE['x'][n], key=P) for n in STATE['x']}
+@@ -478,7 +493,7 @@
+     jp = os.path.join(out_dir, '開局_W0_h36_v1.json')
+     with open(jp, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, indent=0, sort_keys=False)
+     with open(os.path.join(out_dir, '開局轄區_W0_h36_v1.tsv'), 'w', encoding='utf-8') as f:
+-        f.write('# h36 開局轄區每城表（tools/map/w0_h36.py 產生，勿手改）：甲案層數 × 開局即定界同批聯解；人口地板＝快照 × 0.9（宋金讀分區快照〈擬改_新城_v3.2〉，其他國 BIG_POP_SRC）；帳幕看實力級\n')
++        f.write('# h36 開局轄區每城表（tools/map/w0_h36.py 產生，勿手改）：甲案層數 × 開局即定界同批聯解；人口地板＝快照 × 0.9（宋金讀分區快照〈%s〉，其他國 BIG_POP_SRC）；帳幕看實力級\n' % os.path.basename(NEWCITY_TSV)[:-4])
+         hdr = list(tab[0]); f.write('\t'.join(hdr) + '\n')
+         for r in tab: f.write('\t'.join(str(r[h]) for h in hdr) + '\n')
+     with open(os.path.join(out_dir, '高原人工核_h36_v1.tsv'), 'w', encoding='utf-8') as f:
+diff -ru '--exclude=__pycache__' a/tools/map/zhuanqu_preview/conf.py b/tools/map/zhuanqu_preview/conf.py
+--- a/tools/map/zhuanqu_preview/conf.py	2026-12-28 03:11:27.967644099 +0800
++++ b/tools/map/zhuanqu_preview/conf.py	2026-12-28 03:16:09.798513758 +0800
+@@ -42,6 +42,7 @@
+ PORT_IN_ZONE = False
+ 
+ # ---- 甲案用：人口地板（歐歐代決，審查 M3；v0.3 起只當對照）
++LAYER_MIN = {}            # 開局層下限 {城: 層}：新城表「開局層下限」欄（w0_h36 填；D6604 興元府 3）；空＝照甲案自算
+ POP_FLOOR = 0.90          # ⚠ 州縣、綠洲、和（格上有史實府州戶口的城）：產生轄區內編戶 ≥ BIG_POP_SRC × 0.90 的最小層；帳幕不套
+ POP_FLOOR_SENS = (0.80, 0.95)   # 敏感度（T2327 實作時再量；這裡先出表）
+ 
+diff -ru '--exclude=__pycache__' a/tools/map/zhuanqu_preview/solve.py b/tools/map/zhuanqu_preview/solve.py
+--- a/tools/map/zhuanqu_preview/solve.py	2026-12-28 03:11:27.967522283 +0800
++++ b/tools/map/zhuanqu_preview/solve.py	2026-12-28 03:16:09.798769676 +0800
+@@ -39,7 +39,7 @@
+     gen_fn = gen_fn or generate; cities = cities or list(CITY); mode = mode or LAYER_MODE
+     if use_pop is None: use_pop = (mode == '甲')
+     popw = popw or {n: CITY[n]['pop_w'] for n in cities}
+-    LV = {n: 1 for n in cities}; plus = {}
++    LV = {n: min(LAYER_MIN.get(n, 1), L0.get(n, 10)) for n in cities}; plus = {}
+     for it in range(60):
+         J, why = gen_fn(LV); T = terr_of(J); ch = False; INFO = {}; xin, xout = transfers(J, cities)
+         for n in cities:
