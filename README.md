@@ -184,7 +184,9 @@
 | guan/關口_日本_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/guan/%E9%97%9C%E5%8F%A3_%E6%97%A5%E6%9C%AC_v1.json |
 | h36/README.md | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/README.md |
 | h36/check_h36_例外.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/check_h36_%E4%BE%8B%E5%A4%96.tsv |
+| h36/map4_逐筆_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/map4_%E9%80%90%E7%AD%86_v1.tsv |
 | h36/world_h36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36.json |
+| h36/world_h36_補點前.json.gz | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36_%E8%A3%9C%E9%BB%9E%E5%89%8D.json.gz |
 | h36/z區屬核准_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/z%E5%8D%80%E5%B1%AC%E6%A0%B8%E5%87%86_h36_v1.json |
 | h36/主城佔格_草案_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E4%B8%BB%E5%9F%8E%E4%BD%94%E6%A0%BC_%E8%8D%89%E6%A1%88_v1.tsv |
 | h36/四格主城外圍調整_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9B%9B%E6%A0%BC%E4%B8%BB%E5%9F%8E%E5%A4%96%E5%9C%8D%E8%AA%BF%E6%95%B4_v1.tsv |
