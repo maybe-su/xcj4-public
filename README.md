@@ -220,8 +220,13 @@
 | h36/開局退地_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E9%80%80%E5%9C%B0_h36_v1.tsv |
 | h36/開局關港壓寨_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E9%97%9C%E6%B8%AF%E5%A3%93%E5%AF%A8_h36_v1.tsv |
 | h36/關_標示用_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C_%E6%A8%99%E7%A4%BA%E7%94%A8_v1.tsv |
+| h36/關兩側補山_修改表_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E4%BF%AE%E6%94%B9%E8%A1%A8_v1.tsv |
+| h36/關兩側補山_搬人田_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E6%90%AC%E4%BA%BA%E7%94%B0_v1.tsv |
+| h36/關兩側補山_逐座_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E9%80%90%E5%BA%A7_v1.tsv |
+| h36/關兩側體檢_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E9%AB%94%E6%AA%A2_v1.tsv |
 | h36/關口路進出側_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%8F%A3%E8%B7%AF%E9%80%B2%E5%87%BA%E5%81%B4_v1.tsv |
 | h36/關口開口逐座_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%8F%A3%E9%96%8B%E5%8F%A3%E9%80%90%E5%BA%A7_v1.tsv |
+| h36/關繞路_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E7%B9%9E%E8%B7%AF_v1.tsv |
 | h36/關與山脊變更_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%88%87%E5%B1%B1%E8%84%8A%E8%AE%8A%E6%9B%B4_v1.tsv |
 | h36/關與山脊變更_還原_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%88%87%E5%B1%B1%E8%84%8A%E8%AE%8A%E6%9B%B4_%E9%82%84%E5%8E%9F_v1.json |
 | h36/關貼主城_放行_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%B2%BC%E4%B8%BB%E5%9F%8E_%E6%94%BE%E8%A1%8C_v1.tsv |
