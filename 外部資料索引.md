@@ -192,7 +192,10 @@
 | h36/world_h36.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36.json |
 | h36/world_h36_補點前.json.gz | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/world_h36_%E8%A3%9C%E9%BB%9E%E5%89%8D.json.gz |
 | h36/z區屬核准_h36_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/z%E5%8D%80%E5%B1%AC%E6%A0%B8%E5%87%86_h36_v1.json |
+| h36/主城佔格_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E4%B8%BB%E5%9F%8E%E4%BD%94%E6%A0%BC_v1.tsv |
+| h36/主城佔格_搬建築_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E4%B8%BB%E5%9F%8E%E4%BD%94%E6%A0%BC_%E6%90%AC%E5%BB%BA%E7%AF%89_v1.tsv |
 | h36/主城佔格_草案_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E4%B8%BB%E5%9F%8E%E4%BD%94%E6%A0%BC_%E8%8D%89%E6%A1%88_v1.tsv |
+| h36/主城外圈八面_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E4%B8%BB%E5%9F%8E%E5%A4%96%E5%9C%88%E5%85%AB%E9%9D%A2_v1.tsv |
 | h36/四格主城外圍調整_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9B%9B%E6%A0%BC%E4%B8%BB%E5%9F%8E%E5%A4%96%E5%9C%8D%E8%AA%BF%E6%95%B4_v1.tsv |
 | h36/四格主城外圍調整_逐格帳_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9B%9B%E6%A0%BC%E4%B8%BB%E5%9F%8E%E5%A4%96%E5%9C%8D%E8%AA%BF%E6%95%B4_%E9%80%90%E6%A0%BC%E5%B8%B3_v1.tsv |
 | h36/國籍異動_W0_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E5%9C%8B%E7%B1%8D%E7%95%B0%E5%8B%95_W0_h36_v1.tsv |
@@ -220,7 +223,6 @@
 | h36/開局退地_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E9%80%80%E5%9C%B0_h36_v1.tsv |
 | h36/開局關港壓寨_h36_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%96%8B%E5%B1%80%E9%97%9C%E6%B8%AF%E5%A3%93%E5%AF%A8_h36_v1.tsv |
 | h36/關_標示用_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C_%E6%A8%99%E7%A4%BA%E7%94%A8_v1.tsv |
-| h36/關兩側補山_修改表_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E4%BF%AE%E6%94%B9%E8%A1%A8_v1.tsv |
 | h36/關兩側補山_搬人田_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E6%90%AC%E4%BA%BA%E7%94%B0_v1.tsv |
 | h36/關兩側補山_逐座_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E8%A3%9C%E5%B1%B1_%E9%80%90%E5%BA%A7_v1.tsv |
 | h36/關兩側體檢_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E5%85%A9%E5%81%B4%E9%AB%94%E6%AA%A2_v1.tsv |
@@ -230,6 +232,7 @@
 | h36/關與山脊變更_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%88%87%E5%B1%B1%E8%84%8A%E8%AE%8A%E6%9B%B4_v1.tsv |
 | h36/關與山脊變更_還原_v1.json | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%88%87%E5%B1%B1%E8%84%8A%E8%AE%8A%E6%9B%B4_%E9%82%84%E5%8E%9F_v1.json |
 | h36/關貼主城_放行_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E8%B2%BC%E4%B8%BB%E5%9F%8E_%E6%94%BE%E8%A1%8C_v1.tsv |
+| h36/關那格改淺山_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%97%9C%E9%82%A3%E6%A0%BC%E6%94%B9%E6%B7%BA%E5%B1%B1_v1.tsv |
 | h36/險峻格_太行_草案_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%9A%AA%E5%B3%BB%E6%A0%BC_%E5%A4%AA%E8%A1%8C_%E8%8D%89%E6%A1%88_v1.tsv |
 | h36/險峻格_川蜀_草案_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%9A%AA%E5%B3%BB%E6%A0%BC_%E5%B7%9D%E8%9C%80_%E8%8D%89%E6%A1%88_v1.tsv |
 | h36/險峻格_建築搬遷_草案_v1.tsv | https://raw.githubusercontent.com/maybe-su/xcj4-public/main/map/h36/%E9%9A%AA%E5%B3%BB%E6%A0%BC_%E5%BB%BA%E7%AF%89%E6%90%AC%E9%81%B7_%E8%8D%89%E6%A1%88_v1.tsv |
